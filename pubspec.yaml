@@ -5,7 +5,7 @@ description: "A new Flutter project."
 publish_to: "none"
 
 # Version and build number
-version: 1.0.56+64
+version: 1.0.59+68
 
 
 environment:
@@ -26,7 +26,6 @@ dependencies:
   smooth_page_indicator: ^3.0.0
   flutter_native_splash: ^2.4.1
   intl_phone_number_input: ^0.7.4
-  toggle_switch: ^2.3.0
   pinput: ^7.0.0
   easy_stepper: ^1.2.0
   # awesome_dialog: ^3.2.1
@@ -85,6 +84,7 @@ dependencies:
   flutter_image_compress: ^2.3.0
 
   path: ^1.9.0
+
 dev_dependencies:
   flutter_launcher_icons: ^0.14.4
   flutter_test:

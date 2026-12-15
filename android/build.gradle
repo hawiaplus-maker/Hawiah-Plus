@@ -1,7 +1,31 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Makes the Kotlin Gradle Plugin available to the workaround below.
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20"
+    }
+}
+
 allprojects {
     repositories {
         google()
         mavenCentral()
+    }
+}
+
+// file_picker 11.0.3 skips applying the Kotlin Gradle Plugin when AGP >= 9,
+// assuming AGP's built-in Kotlin is enabled. This project (like Flutter's
+// default template) sets android.builtInKotlin=false, so the module's Kotlin
+// sources would never be compiled and FilePickerPlugin would be missing.
+subprojects { subproject ->
+    if (subproject.name == "file_picker") {
+        subproject.pluginManager.apply("org.jetbrains.kotlin.android")
+        subproject.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { task ->
+            task.compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
     }
 }
 
